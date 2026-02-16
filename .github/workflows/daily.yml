@@ -1,0 +1,16 @@
+name: Gunluk Mesaj
+
+on:
+  schedule:
+    - cron: "0 18 * * *"   # Her gün 21:00 (Türkiye)
+  workflow_dispatch:
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run script
+        run: |
+          pip install requests
+          python send_message.py
